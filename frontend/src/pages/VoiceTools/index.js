@@ -1,0 +1,22 @@
+import React, { useEffect, useState } from "react";
+import { Box, Button, Checkbox, Chip, CircularProgress, MenuItem, Paper, TextField, Typography } from "@material-ui/core";
+import { toast } from "react-toastify";
+import { listVoiceAgents, listVoiceTools, saveVoiceTools } from "../../services/voiceCenter";
+const labels = { get_company_schedule: "Consultar agenda da empresa", get_contact_schedules: "Consultar compromissos do contato", list_professionals: "Listar profissionais", create_contact_schedule: "Criar compromisso", update_contact_schedule: "Alterar compromisso", get_contact_info: "Consultar contato", update_contact_info: "Atualizar contato", get_crm_context: "Consultar contexto CRM", move_crm_stage: "Mover etapa CRM", set_crm_outcome: "Registrar resultado comercial", update_crm_opportunity: "Atualizar oportunidade", request_human_handoff: "Solicitar atendimento humano" };
+const requirements = name => name.includes("schedule") || name === "list_professionals" ? "Requer agenda acessível e identificação do contato. Confirme disponibilidade e horário antes de agendar." : name.includes("crm") ? "Requer lead ou oportunidade identificados e autorização para alterar o CRM." : name === "request_human_handoff" ? "Solicita encaminhamento do atendimento. Não comprova nem executa, por si só, transferência do áudio para um ramal." : "Confira o contexto exigido: ferramentas de mensagens/tickets podem não estar disponíveis durante uma chamada de voz.";
+export default function VoiceTools() {
+  const [tools, setTools] = useState([]), [agents, setAgents] = useState([]), [agentId, setAgentId] = useState(""), [selected, setSelected] = useState([]), [loading, setLoading] = useState(true), [saving, setSaving] = useState(false), [error, setError] = useState("");
+  const load = async () => { setLoading(true); setError(""); try { const [t, a] = await Promise.all([listVoiceTools(), listVoiceAgents()]); setTools(t); setAgents(a); } catch { setError("Não foi possível carregar o catálogo."); } finally { setLoading(false); } };
+  useEffect(() => { load(); }, []);
+  const choose = id => { setAgentId(id); setSelected(agents.find(agent => String(agent.id) === String(id))?.toolsEnabled || []); };
+  const save = async () => { setSaving(true); try { await saveVoiceTools(agentId, selected); toast.success("Permissões salvas."); await load(); } catch (err) { toast.error(err.response?.data?.error || "Não foi possível salvar permissões."); } finally { setSaving(false); } };
+  return <Paper style={{ padding: 24, borderRadius: 16 }}>
+    <Typography variant="h5" style={{ fontWeight: 800 }}>Ferramentas do agente</Typography><Typography color="textSecondary">Escolha as ações permitidas. As permissões não substituem os requisitos de agenda, CRM e telefonia.</Typography>
+    <TextField select fullWidth variant="outlined" margin="normal" label="Agente" value={agentId} disabled={saving} onChange={e => choose(e.target.value)}><MenuItem value="">Escolha um agente</MenuItem>{agents.map(agent => <MenuItem value={agent.id} key={agent.id}>{agent.name}</MenuItem>)}</TextField>
+    {loading ? <CircularProgress size={24} /> : error ? <Box role="alert"><Typography color="error">{error}</Typography><Button onClick={load}>Tentar novamente</Button></Box> : !agents.length ? <Typography color="textSecondary">Cadastre um agente antes de configurar as permissões.</Typography> : tools.map(tool => <Paper variant="outlined" key={tool.name} style={{ padding: 16, marginTop: 8, borderRadius: 12 }}>
+      <Box display="flex" alignItems="center" gridGap={8}><Checkbox inputProps={{ "aria-label": `Permitir ${labels[tool.name] || tool.name}` }} disabled={!agentId || saving} checked={selected.includes(tool.name)} onChange={e => setSelected(e.target.checked ? [...selected, tool.name] : selected.filter(name => name !== tool.name))} /><Typography variant="subtitle1" style={{ fontWeight: 700 }}>{labels[tool.name] || tool.name}</Typography><Chip size="small" label={tool.sensitive ? "Exige política de autorização" : "Consulta / ação"} /></Box>
+      <Typography variant="body2">{labels[tool.name] ? requirements(tool.name) : tool.description}</Typography><Typography variant="caption" color="textSecondary">Agentes vinculados: {(tool.agents || []).map(agent => agent.name).join(", ") || "nenhum"}</Typography>
+    </Paper>)}
+    <Button disabled={!agentId || saving || loading || !!error} color="primary" variant="contained" style={{ marginTop: 16 }} onClick={save}>{saving ? "Salvando…" : "Salvar permissões"}</Button>
+  </Paper>;
+}

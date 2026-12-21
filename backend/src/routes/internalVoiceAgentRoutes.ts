@@ -1,0 +1,12 @@
+import { Router } from "express";
+import * as controller from "../controllers/InternalVoiceAgentController";
+const routes = Router();
+routes.post("/internal/voice-agent/turn", controller.turn);
+routes.get("/internal/voice-agent/media-session/:mediaId", controller.mediaSession);
+routes.post("/internal/voice-agent/wacalls/incoming", controller.wacallsIncoming);
+routes.post("/internal/voice-agent/wacalls/answered", controller.wacallsAnswered);
+routes.post("/internal/voice-agent/wacalls/:mediaId/end", controller.wacallsEnd);
+routes.post("/internal/voice-agent/metric", controller.metric);
+routes.post("/internal/voice-agent/inbound", controller.inbound);
+routes.post("/internal/voice-agent/inbound/:mediaId/end", controller.inboundEnd);
+export default routes;

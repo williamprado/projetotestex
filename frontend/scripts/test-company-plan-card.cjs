@@ -1,0 +1,15 @@
+const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const babel = require('../node_modules/@babel/core');
+const file = path.resolve(__dirname, '../src/pages/Painel/companyPlanCard.js');
+const compiled = babel.transformFileSync(file, {babelrc:false,configFile:false,plugins:[require.resolve('../node_modules/@babel/plugin-transform-modules-commonjs')]}).code;
+const moduleMock = {exports:{}};
+vm.runInNewContext(compiled,{module:moduleMock,exports:moduleMock.exports,require:name=>require(require.resolve(name,{paths:[path.resolve(__dirname,'../node_modules')]}))});
+const {companyPlanCard} = moduleMock.exports;
+const data = {createdAt:'2026-09-23',dueDate:'2026-11-29',plan:{name:'Essencial',recurrence:'MENSAL'}};
+assert.equal(companyPlanCard(data).dueDate.slice(0,10),'2026-11-29','renewal is read from billing, not inferred as October23');
+assert.equal(companyPlanCard({...data,dueDate:'2026-10-23',expiration_date:'2026-11-29'}).dueDate.slice(0,10),'2026-11-29','legacy date aliases honor the granted date');
+assert.equal(companyPlanCard(data,{dueDate:'2027-01-01'}).dueDate.slice(0,10),'2026-11-29','fresh API wins over stale auth context');
+assert.equal(companyPlanCard({...data,dueDate:null},{}).dueDate,null,'missing date never fabricated from account creation');
+assert.equal(companyPlanCard({...data,plan:{...data.plan,trial:true,trialDays:7}}).trialEndDate.slice(0,10),'2026-09-30');
+assert.equal(companyPlanCard({...data,recurrence:'ANUAL'}).recurrence,'ANUAL','company cycle takes precedence over catalog fallback');
+console.log('company plan card: persisted renewal, aliases, stale context, missing date and trial passed');

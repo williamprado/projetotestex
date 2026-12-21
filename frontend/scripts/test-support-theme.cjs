@@ -1,0 +1,16 @@
+const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path');
+const babel = require('../node_modules/@babel/core');
+const moduleValue = {exports:{}};
+vm.runInNewContext(babel.transformSync(fs.readFileSync(path.join(__dirname,'../src/components/InternalSupport/supportTheme.js'),'utf8'), {configFile:false,babelrc:false,plugins:[require.resolve('../node_modules/@babel/plugin-transform-modules-commonjs')]}).code,{exports:moduleValue.exports,module:moduleValue});
+const {supportAccent,supportForeground,launcherChannel}=moduleValue.exports;
+assert.equal(supportAccent('#16a5a5'),'#16a5a5');
+assert.equal(supportAccent('red;display:none'),'#0f766e');
+assert.equal(supportForeground('#ffffff'),'#000000');
+assert.equal(supportForeground('#000000'),'#ffffff');
+const catalog=[{publicId:'first',widgetConfig:{accentColor:'#16a5a5'}},{publicId:'second',widgetConfig:{accentColor:'#ff0000'}}];
+assert.equal(launcherChannel(catalog,null).widgetConfig.accentColor,'#16a5a5');
+const session={publicId:'second',channel:{welcomeMessage:'Olá',widgetConfig:{accentColor:'#000000'}}};
+assert.equal(launcherChannel(catalog,session).widgetConfig.accentColor,'#ff0000','fresh matching catalog overrides stale session color');
+assert.equal(launcherChannel(catalog,session).welcomeMessage,'Olá','partial catalog keeps session metadata');
+assert.equal(launcherChannel([catalog[0]],session).widgetConfig.accentColor,'#000000','never use another channel theme for active session');
+console.log('PASS support theme validation, contrast, first/matching channel and live refresh priority');

@@ -1,0 +1,12 @@
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm'),babel=require('../node_modules/@babel/core');
+const root=path.resolve(__dirname,'../src');
+const moduleMock={exports:{}};
+const code=babel.transformFileSync(path.join(root,'constants/workspaceMenuOptions.js'),{babelrc:false,configFile:false,plugins:[require.resolve('../node_modules/@babel/plugin-transform-modules-commonjs')]}).code;
+vm.runInNewContext(code,{module:moduleMock,exports:moduleMock.exports});
+const constants=moduleMock.exports;
+const item=constants.WORKSPACE_MENU_OPTIONS.find(row=>row.key==='financeiro');assert.equal(item.label,'Assinatura');assert.equal(item.group,'Financeiro');
+const group=constants.DEFAULT_WORKSPACE_MENU_LAYOUT.find(row=>row.id==='financeiro');assert(group.title.includes('Financeiro'));assert(group.items.includes('gestor-financeiro-ia'));assert(group.items.includes('creditos-ia'));assert(group.items.includes('financeiro'));
+const backend=fs.readFileSync(path.resolve(__dirname,'../../backend/src/constants/workspaceMenuOptions.ts'),'utf8');assert(backend.includes('menuKey: "financeiro", label: "Assinatura", group: "Financeiro"'));
+const layout=fs.readFileSync(path.join(root,'layout/index.js'),'utf8');assert(layout.includes('title: "Assinatura", path: "/financeiro", menuKey: "financeiro"'));assert(!layout.includes('!planActive && !user?.company?.status'));
+const panel=fs.readFileSync(path.join(root,'pages/Painel/index.js'),'utf8');assert(panel.includes('useSubscriptionRefresh({ companyId: user?.companyId, onRefresh: refreshCompanyPlan })'));assert(panel.includes('loader.dispose()'));assert(panel.includes('Number(data?.id) !== Number(user.companyId)'));
+console.log('PASS subscription navigation: label renamed, group/route/keys preserved, stale auth override removed and dashboard refresh/tenant cleanup wired');

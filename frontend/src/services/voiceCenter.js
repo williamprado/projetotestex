@@ -1,0 +1,20 @@
+import api from "./api";
+
+export const listVoiceAgents = () => api.get("/voice-agents").then(r => r.data);
+export const listChatPromptsForVoice = () => api.get("/voice-agents/chat-prompts").then(r => r.data);
+export const createVoiceAgent = data => api.post("/voice-agents", data).then(r => r.data);
+export const updateVoiceAgent = (id, data) => api.put(`/voice-agents/${id}`, data).then(r => r.data);
+export const duplicateVoiceAgent = id => api.post(`/voice-agents/${id}/duplicate`).then(r => r.data);
+export const deleteVoiceAgent = id => api.delete(`/voice-agents/${id}`);
+export const testVoiceAgent = id => api.post(`/voice-agents/${id}/test`).then(r => r.data);
+export const testVoiceAgentTurn = (id, transcript, sessionId) => api.post(`/voice-agents/${id}/test-turn`, { transcript, sessionId }).then(r => r.data);
+export const endVoiceAgentTest = (id, sessionId) => api.delete(`/voice-agents/${id}/test-session/${sessionId}`);
+export const listVoiceKnowledge = search => api.get("/voice-knowledge", { params: { search } }).then(r => r.data);
+export const saveVoiceKnowledge = (data, id) => api[id ? "put" : "post"](id ? `/voice-knowledge/${id}` : "/voice-knowledge", data).then(r => r.data);
+export const deleteVoiceKnowledge = id => api.delete(`/voice-knowledge/${id}`);
+export const listVoiceTools = () => api.get("/voice-tools").then(r => r.data);
+export const saveVoiceTools = (agentId, toolsEnabled) => api.put(`/voice-tools/agents/${agentId}`, { toolsEnabled }).then(r => r.data);
+export const listVoiceAppointments = params => api.get("/voice-appointments", { params }).then(r => r.data);
+export const createVoiceAppointment = data => api.post("/voice-appointments", data).then(r => r.data);
+export const updateVoiceAppointment = (id, data) => api.put(`/voice-appointments/${id}`, data).then(r => r.data);
+export const cancelVoiceAppointment = id => api.post(`/voice-appointments/${id}/cancel`).then(r => r.data);

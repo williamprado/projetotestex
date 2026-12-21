@@ -1,0 +1,23 @@
+const assert = require("assert");
+const { CRAWL_MAX_PAGES, isAllowedCrawlRedirect, isDisallowedByRobots, resolveCrawlPageUrl } = require("../dist/services/CompanyKnowledgeService/CompanyKnowledgeCrawler");
+
+const origin = "https://example.test";
+const prefix = "/docs/";
+assert.equal(CRAWL_MAX_PAGES, 5);
+assert.equal(resolveCrawlPageUrl("../faq", `${origin}/docs/index`, origin, prefix), null);
+assert.equal(resolveCrawlPageUrl("https://other.test/docs/faq", `${origin}/docs/index`, origin, prefix), null);
+assert.equal(resolveCrawlPageUrl("http://example.test/docs/faq", `${origin}/docs/index`, origin, prefix), null);
+assert.equal(resolveCrawlPageUrl("/docs/faq#pricing", `${origin}/docs/index`, origin, prefix), `${origin}/docs/faq`);
+assert.equal(resolveCrawlPageUrl("/docs/manual.pdf", `${origin}/docs/index`, origin, prefix), null);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /docs/private", "/docs/private/plan"), true);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /private", "/docs/public"), false);
+assert.equal(isDisallowedByRobots("User-agent: other-bot\nDisallow: /docs", "/docs/page"), false);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /docs/private/*", "/docs/private/one"), true);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /docs/private$", "/docs/private"), true);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /docs/private\nAllow: /docs/private/public", "/docs/private/public/page"), false);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /docs/private\nAllow: /docs/private", "/docs/private/page"), false);
+assert.equal(isDisallowedByRobots("User-agent: *\nDisallow: /docs/private?token=", "/docs/private", "?token=secret"), true);
+assert.equal(isAllowedCrawlRedirect(new URL(`${origin}/docs/faq`), origin, prefix, "User-agent: *\nDisallow: /private"), true);
+assert.equal(isAllowedCrawlRedirect(new URL(`${origin}/private`), origin, prefix, "User-agent: *\nDisallow: /private"), false);
+assert.equal(isAllowedCrawlRedirect(new URL(`${origin}/outside/page`), origin, prefix, ""), false);
+console.log("Company knowledge crawler boundary checks passed.");

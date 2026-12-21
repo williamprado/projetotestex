@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+build
+.env
+.env.local
+.git
+.gitignore
+*.md
+.DS_Store
+*.swp
+coverage
+src/gestorfinanceiro.ia
+src/modules/gestor-financas/gestorfinanceiro.ia

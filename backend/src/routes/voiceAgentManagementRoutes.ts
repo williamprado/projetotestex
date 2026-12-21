@@ -1,0 +1,23 @@
+import { Router } from "express";
+import isAuth from "../middleware/isAuth";
+import requireAgentManager from "../middleware/requireAgentManager";
+import * as controller from "../controllers/VoiceAgentManagementController";
+
+const routes = Router();
+routes.get("/voice-agents", isAuth, controller.index);
+routes.get("/voice-agents/chat-prompts", isAuth, controller.chatPrompts);
+routes.post("/voice-agents", isAuth, requireAgentManager, controller.store);
+routes.get("/voice-agents/:id", isAuth, controller.show);
+routes.put("/voice-agents/:id", isAuth, requireAgentManager, controller.update);
+routes.post("/voice-agents/:id/duplicate", isAuth, requireAgentManager, controller.duplicate);
+routes.post("/voice-agents/:id/test", isAuth, requireAgentManager, controller.test);
+routes.post("/voice-agents/:id/test-turn", isAuth, requireAgentManager, controller.testTurn);
+routes.delete("/voice-agents/:id/test-session/:sessionId", isAuth, requireAgentManager, controller.endTestTurn);
+routes.delete("/voice-agents/:id", isAuth, requireAgentManager, controller.remove);
+routes.get("/voice-knowledge", isAuth, controller.knowledgeIndex);
+routes.post("/voice-knowledge", isAuth, requireAgentManager, controller.knowledgeSave);
+routes.put("/voice-knowledge/:id", isAuth, requireAgentManager, controller.knowledgeSave);
+routes.delete("/voice-knowledge/:id", isAuth, requireAgentManager, controller.knowledgeRemove);
+routes.get("/voice-tools", isAuth, controller.tools);
+routes.put("/voice-tools/agents/:id", isAuth, requireAgentManager, controller.saveTools);
+export default routes;

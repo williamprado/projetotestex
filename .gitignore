@@ -1,0 +1,93 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (NUNCA commitar com senhas reais)
+.env
+.env.local
+.dockerhub.env
+.secrets/
+backend/.env
+frontend/.env
+
+# Build
+dist/
+build/
+
+# Logs
+logs/
+*.log
+combined.log
+
+# OS
+.DS_Store
+*.swp
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ferramentas e propostas locais de IA
+.claude/
+.gemini/proposals/
+.ai/
+.kilo/
+n8n_*.json
+melhorias-claude.md
+.rgignore
+
+# Documentos e artefatos locais de analise/operacao
+.docker_version
+ANALISE_*.md
+API_EXTERNA.md
+AUDITORIA_*.md
+CHANGELOG.md
+DEPLOY.md
+DEPLOY_KES.md
+IMPACTO_REFATORACAO_QUEUES.md
+MULTI_TENANT_SHIELDING.md
+PLANO_*.md
+TUTORIAL_CRM.md
+VALIDACAO_TECNICA_CRITICOS.md
+Passo a passo instalação portainer  Atualizado.pdf
+data-*.csv
+
+# Scripts e stacks locais/sensiveis
+atendzappy_stack.yml
+stack-swarm.yml
+reset_admin_fae.sh
+reset_user.sh
+setup_remote.sh
+vps_update.sh
+wapainel_stack.yml
+
+# Docker
+docker-compose.override.yml
+
+# Arquivos grandes (OCR)
+*.traineddata
+
+# Arquivos de vídeo e mídia pesados
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+*.flv
+*.webm
+
+# Diretórios privados
+backend/private/
+backend/public/
+
+# Python runtime/test artifacts
+__pycache__/
+*.py[cod]
+
+# Package lock (opcional, se quiser manter remova estas linhas)
+# package-lock.json
+
+
+backend/tsconfig.tsbuildinfo

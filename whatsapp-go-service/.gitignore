@@ -1,0 +1,18 @@
+# Binários compilados
+*.exe
+wa-service
+whatsapp-go-service
+/whatsapp-go-service
+
+# Banco de sessões SQLite (contém credenciais/sessões WhatsApp — NUNCA versionar)
+*.db
+*.db-wal
+*.db-shm
+store.db*
+
+# Variáveis de ambiente locais
+.env
+.env.local
+
+# Logs
+*.log

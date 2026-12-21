@@ -1,0 +1,10 @@
+import { Router } from "express";
+import isAuth from "../middleware/isAuth";
+import * as controller from "../controllers/VoiceAppointmentController";
+const routes = Router();
+routes.get("/voice-appointments", isAuth, controller.index);
+routes.get("/voice-appointments/availability", isAuth, controller.availability);
+routes.post("/voice-appointments", isAuth, controller.store);
+routes.put("/voice-appointments/:id", isAuth, controller.update);
+routes.post("/voice-appointments/:id/cancel", isAuth, controller.cancel);
+export default routes;

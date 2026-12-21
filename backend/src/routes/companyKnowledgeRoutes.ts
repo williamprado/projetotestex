@@ -1,0 +1,30 @@
+import { Router } from "express";
+import multer from "multer";
+import isAuth from "../middleware/isAuth";
+import requireAgentManager from "../middleware/requireAgentManager";
+import * as controller from "../controllers/CompanyKnowledgeController";
+import AppError from "../errors/AppError";
+
+const routes = Router();
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
+const uploadKnowledgeFile = (req: any, res: any, next: any) => upload.single("file")(req, res, error => {
+  if (error?.code === "LIMIT_FILE_SIZE") return next(new AppError("O arquivo deve ter no máximo 15 MB.", 413));
+  return next(error);
+});
+routes.get("/company-knowledge", isAuth, controller.index);
+routes.get("/company-knowledge/index-status", isAuth, controller.indexStatus);
+routes.get("/company-knowledge/evaluations", isAuth, requireAgentManager, controller.listEvaluationCases);
+routes.post("/company-knowledge/backfill", isAuth, requireAgentManager, controller.backfill);
+routes.post("/company-knowledge/search-preview", isAuth, requireAgentManager, controller.searchPreview);
+routes.post("/company-knowledge/evaluations/run", isAuth, requireAgentManager, controller.runEvaluation);
+routes.post("/company-knowledge/evaluations", isAuth, requireAgentManager, controller.createEvaluationCase);
+routes.put("/company-knowledge/evaluations/:id", isAuth, requireAgentManager, controller.updateEvaluationCase);
+routes.delete("/company-knowledge/evaluations/:id", isAuth, requireAgentManager, controller.removeEvaluationCase);
+routes.post("/company-knowledge/:id/reindex", isAuth, requireAgentManager, controller.reindex);
+routes.post("/company-knowledge/upload", isAuth, requireAgentManager, uploadKnowledgeFile, controller.uploadPdf);
+routes.post("/company-knowledge/table-upload", isAuth, requireAgentManager, uploadKnowledgeFile, controller.uploadTable);
+routes.post("/company-knowledge/google-sheets/import", isAuth, requireAgentManager, controller.importGoogleSheet);
+routes.post("/company-knowledge", isAuth, requireAgentManager, controller.store);
+routes.put("/company-knowledge/:id", isAuth, requireAgentManager, controller.update);
+routes.delete("/company-knowledge/:id", isAuth, requireAgentManager, controller.remove);
+export default routes;

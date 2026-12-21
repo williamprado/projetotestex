@@ -1,0 +1,216 @@
+.conversion-page {
+  --page-green: #0bb98a;
+  --page-blue: #3266ef;
+}
+.conversion-page .conversion-hero {
+  padding: 48px 36px;
+  border-radius: 28px;
+  background: linear-gradient(125deg, #eafbf4, #eef4ff);
+  margin-bottom: 32px;
+  display: grid;
+  gap: 36px;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.conversion-page .conversion-hero.center {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+.conversion-page .conversion-hero.center .conversion-media {
+  max-width: 850px;
+  margin: auto;
+  width: 100%;
+}
+.conversion-page .conversion-eyebrow {
+  color: #126653;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.conversion-page h1 {
+  margin: 16px 0 20px;
+}
+.conversion-page .conversion-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.conversion-page .center .conversion-badges {
+  justify-content: center;
+}
+.conversion-page .conversion-badge {
+  padding: 6px 12px;
+  border: 1px solid #a1dfce;
+  background: #ffffffb8;
+  color: #15634e;
+  font-size: 12px;
+  border-radius: 24px;
+}
+.conversion-page .conversion-media {
+  min-width: 0;
+}
+.conversion-page .conversion-media > img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 42px #1b42641a;
+}
+.conversion-page .conversion-product {
+  background: #ffffffd9;
+  border: 1px solid #dce8ef;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 20px 45px #1b426412;
+}
+.conversion-page .conversion-product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #ecf8f3;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.conversion-page .conversion-product-row:nth-child(odd) {
+  background: #edf2ff;
+}
+.conversion-page .conversion-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.conversion-page .center .conversion-stats {
+  justify-content: center;
+}
+.conversion-page .conversion-stat {
+  min-width: 100px;
+  flex: 1;
+}
+.conversion-page .conversion-stat strong {
+  display: block;
+  font-size: 24px;
+  color: #09795b;
+}
+.conversion-page .conversion-stat span {
+  font-size: 13px;
+  color: #53647d;
+}
+.conversion-page .conversion-nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 24px 0 32px;
+}
+.conversion-page .conversion-nav a {
+  padding: 9px 14px;
+  background: #eef3fa;
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+}
+.conversion-page .conversion-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--section-columns, 2), minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 36px;
+  align-items: start;
+}
+.conversion-page .conversion-card {
+  min-width: 0;
+  scroll-margin-top: 80px;
+  padding: 28px;
+  border: 1px solid #dce4ef;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 26px #19355406;
+  overflow: hidden;
+}
+.conversion-page .conversion-card.green {
+  background: linear-gradient(140deg, #effbf5, #fff);
+}
+.conversion-page .conversion-card.blue {
+  background: linear-gradient(140deg, #edf3ff, #fff);
+}
+.conversion-page .conversion-card > h2 {
+  font-size: 23px;
+  margin: 16px 0 12px;
+}
+.conversion-page .conversion-card.gallery,
+.conversion-page .conversion-card.plan {
+  grid-column: span 1;
+}
+.conversion-page .conversion-card img {
+  display: block;
+  border-radius: 12px;
+  width: 100%;
+  object-fit: contain;
+  margin-top: 20px;
+}
+.conversion-page .conversion-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ecf6f2;
+  border-radius: 15px;
+  color: #087558;
+}
+.conversion-page .conversion-card.blue .conversion-icon {
+  background: #e1eaff;
+  color: #2856bc;
+}
+.conversion-page details summary {
+  cursor: pointer;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.conversion-page details summary:focus-visible {
+  outline: 3px solid #3266ef;
+  outline-offset: 4px;
+}
+.conversion-page .conversion-subtitle {
+  color: #53647d;
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+.conversion-page .conversion-plan-price {
+  font-weight: 800;
+  font-size: 30px;
+  color: #087558;
+  margin: 16px 0;
+}
+.conversion-page .conversion-card .MuiButton-root {
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .conversion-page .conversion-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 20px;
+    gap: 28px;
+    border-radius: 20px;
+  }
+  .conversion-page .conversion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .conversion-page .conversion-card {
+    padding: 22px;
+  }
+  .conversion-page .conversion-stats {
+    gap: 16px;
+  }
+  .conversion-page .conversion-product {
+    padding: 20px;
+  }
+  .conversion-page h1 {
+    font-size: clamp(30px, 9vw, 46px);
+  }
+}

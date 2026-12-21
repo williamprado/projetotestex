@@ -1,0 +1,16 @@
+.wa-public-plans .wa-plan-card {
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+.wa-public-plans .wa-plan-card:hover,
+.wa-public-plans .wa-plan-card:focus-within {
+  box-shadow: 0 16px 40px #0f172a20;
+}
+.wa-public-plans .wa-plan-float { animation: wa-plan-float 6s ease-in-out infinite; }
+.wa-public-plans .wa-plan-float:hover,
+.wa-public-plans .wa-plan-float:focus-within { animation-play-state: paused; }
+.wa-public-plans .wa-plan-reveal { animation: wa-plan-reveal 650ms ease both; }
+@keyframes wa-plan-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes wa-plan-reveal { from { opacity: .35; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .wa-public-plans .wa-plan-card { animation: none !important; transition: none !important; transform: none !important; }
+}

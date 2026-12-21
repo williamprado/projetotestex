@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  # =======================================================================
+  # Worker dedicado da Fase 3 — Computador do Agente com live screen.
+  # Provisiona Chromium headless por sessao, faz screencast via CDP e
+  # expoe WebSocket de streaming para o canvas do painel.
+  #
+  # Deploy: so via API do Portainer (painel2.wapainel.com.br na vps-a).
+  # Nao rodar 'docker stack deploy' direto no servidor.
+  # =======================================================================
+  agent-computer-worker:
+    image: williamwilmer10/atendzappy-agent-computer-worker:latest
+    build:
+      context: ./worker-agent-computer
+      dockerfile: Dockerfile
+    container_name: atendzappy_agent_computer_worker
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # WebSocket de streaming (screencast) para o painel
+    environment:
+      # Redis ja existente na vps-b (mesma rede do atendzappy)
+      REDIS_URI: "redis://redis:6379"
+
+      # Backend publico (onde o worker reporta workerUrl/streamUrl)
+      BACKEND_URL: "https://chat.wapainel.com.br"
+
+      # Segredo compartilhado entre worker e backend (definir em ambos)
+      WORKER_SECRET: "troque-por-um-segredo-forte-aqui"
+
+      # Host/porta onde o worker e acessivel para montar o streamUrl
+      WORKER_HOST: "seu-ip-ou-dominio-da-vps-b"
+      WORKER_PORT: "8080"
+
+      # TTL de seguranca (minutos) — ja aplicado no backend (expiresAt)
+      SESSION_TTL_MIN: "30"
+
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 10
+
+    # Compartilhar rede com o backend/redis se houver rede docker definida
+    # networks:
+    #   - atendzappy_rede
+
+# networks:
+#   atendzappy_rede:
+#     external: true
